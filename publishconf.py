@@ -9,10 +9,14 @@ from pelicanconf import *
 
 # If your site is available via HTTPS, make sure SITEURL begins with https://
 SITEURL = "https://chedea.eu"
+# Absolute, so the structured data (JSON-LD) points at a loadable picture.
+SITELOGO = SITEURL + "/images/nicu.jpg"
 RELATIVE_URLS = False
 
-FEED_ALL_ATOM = "feeds/all.atom.xml"
-CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
+# No blog posts yet, so no (empty) feeds. Uncomment together with removing
+# DIRECT_TEMPLATES = [] from pelicanconf.py when the first post is written.
+# FEED_ALL_ATOM = "feeds/all.atom.xml"
+# CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
 DELETE_OUTPUT_DIRECTORY = True
 

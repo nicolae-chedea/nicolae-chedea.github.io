@@ -1,15 +1,21 @@
-Title: Intro
+Title: About
 URL:
 save_as: index.html
 Tags: static
 Slug: welcome
 Author: Nicolae Chedea
-Summary: Welcome to Nicu Chedea's website!
+Summary: Nicu Chedea is a Software QA Manager in Timișoara, working on software quality, test automation and CI infrastructure.
 
-Hello! I'm Nicu I've been working as an IT professional since 2008, in various roles, but with most of my focus on testing and automation.
+Hello! I'm Nicu, a software QA manager from Timișoara, Romania. I consider myself a problem solver, and my playground is software quality, test automation and CI infrastructure.
 
-I consider myself a problem solver and I'm interested in software quality and infrastructure.
+I lead software quality at DOOR (formerly Latch), where my team tests a smart-access platform end to end: backend APIs, the web and mobile apps, and the hardware they control, from locks to intercoms. I am a hands-on manager: I started our test automation framework from its first commit and, together with the team, grew it to more than 200 suites that run on pull requests, every night and after deployments.
 
-If you want to find out even more or to get in touch, check the links on the left!
+I have been working in software since 2008, moving between development, testing and DevOps: embedded C at Continental, automotive software validation at Yazaki, test automation for a fintech client at Cognizant Softvision, and CI gating infrastructure used by thousands of developers at Nokia. That mix is why I care about the pipeline as much as the tests that run in it.
 
-My LinkedIn profile is almost up to date, but for convenience you also have a pdf to download.
+Most of my curiosity now goes into AI-assisted engineering. I write the rules and skills that let coding agents write and review tests in our codebase, and I help the people around me adopt them.
+
+I like to share what I know: I have led workshops for ISTQB certification and other technical areas, and I have held a few hundred technical interviews.
+
+Want the details? Read my [CV]({filename}cv.md) or [download it as a PDF]({static}/pdf/Profile.pdf){: download="Nicolae-Chedea-CV.pdf" }. It matches my [LinkedIn profile](https://www.linkedin.com/in/nicu-chedea/).
+
+To get in touch, write to [nicu@chedea.eu](mailto:nicu@chedea.eu) or use the links on the left.

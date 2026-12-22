@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Social card for chedea.eu</title>
+  <!--
+    Source of content/images/social-card.png: the 1200x630 picture shown when a
+    link to the site is shared (og:image). It is not part of the site itself.
+    After changing it, run `make social-card` and commit the new PNG.
+  -->
+  <style>
+    @font-face {
+      font-family: 'Source Sans Pro';
+      font-weight: 300;
+      src: url(../content/fonts/source-sans-pro-light-latin.woff2) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Source Sans Pro';
+      font-weight: 700;
+      src: url(../content/fonts/source-sans-pro-bold-latin.woff2) format('woff2');
+    }
+
+    html,
+    body {
+      margin: 0;
+    }
+
+    body {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #fff;
+      color: #1f2d4d;
+      font-family: 'Source Sans Pro', sans-serif;
+    }
+
+    .banner {
+      display: block;
+      width: 1200px;
+      height: 300px;
+    }
+
+    .photo {
+      position: absolute;
+      top: 196px;
+      left: 72px;
+      width: 256px;
+      height: 256px;
+      border: 10px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .text {
+      position: absolute;
+      top: 348px;
+      left: 392px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      font-size: 40px;
+      font-weight: 300;
+    }
+
+    .site {
+      margin: 30px 0 0;
+      color: #0b6b62;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+  </style>
+</head>
+<body>
+  <img class="banner" src="banner-light.png" alt="">
+  <img class="photo" src="../content/images/nicu.jpg" alt="">
+  <div class="text">
+    <h1>Nicu CHEDEA</h1>
+    <p class="role">Software QA Manager</p>
+    <p class="site">chedea.eu</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{#
+  Replaces the Flex theme's partial/og.html (see THEME_TEMPLATES_OVERRIDES in
+  pelicanconf.py). These tags decide how a shared link looks on LinkedIn, Slack,
+  WhatsApp and the like. The theme's version gives every page the site name and
+  the small sidebar photo; this one gives each page its own title, description
+  and address, and uses the 1200x630 social card (SOCIAL_CARD).
+#}
+{% if page and page.url %}
+  {% set og_title = page.title|striptags ~ ' – ' ~ SITENAME %}
+{% else %}
+  {% set og_title = SITENAME ~ ' – ' ~ SITESUBTITLE %}
+{% endif %}
+{% if page and page.summary %}
+  {% set og_description = page.summary|striptags|trim %}
+{% else %}
+  {% set og_description = SITEDESCRIPTION %}
+{% endif %}
+  <meta property="og:site_name" content="{{ SITENAME|e }}"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="{{ og_title|e }}"/>
+  <meta property="og:description" content="{{ og_description|e }}"/>
+  <meta property="og:locale" content="{{ OG_LOCALE|default('en_US') }}"/>
+  <meta property="og:url" content="{{ SITEURL }}/{{ page.url if page else '' }}"/>
+  <meta property="og:image" content="{{ SITEURL }}/{{ SOCIAL_CARD }}"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="{{ SITENAME|e }}, {{ SITESUBTITLE|e }}"/>
+  <meta name="twitter:card" content="summary_large_image"/>

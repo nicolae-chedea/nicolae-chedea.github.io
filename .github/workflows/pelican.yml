@@ -14,3 +14,6 @@ jobs:
       settings: "publishconf.py"
       requirements: "-r requirements.txt"
       theme: "https://github.com/alexandrevicenzi/Flex.git"
+      # Pinned so an upstream theme change cannot alter the site on the next deploy.
+      # Keep in step with the `theme` submodule, which local builds use.
+      theme-checkout: "bbf8768d4fcc61e3a03d2db56e47686376ead317"
