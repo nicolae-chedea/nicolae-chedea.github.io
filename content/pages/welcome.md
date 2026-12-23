@@ -18,4 +18,6 @@ I like to share what I know: I have led workshops for ISTQB certification and ot
 
 Want the details? Read my [CV]({filename}cv.md) or [download it as a PDF]({static}/pdf/Profile.pdf){: download="Nicolae-Chedea-CV.pdf" }. It matches my [LinkedIn profile](https://www.linkedin.com/in/nicu-chedea/).
 
+This site practises what I do for a living: a robot tests it every week in three browsers. See [what it checks and the latest results](https://testing.chedea.eu/).
+
 To get in touch, write to [nicu@chedea.eu](mailto:nicu@chedea.eu) or use the links on the left.
