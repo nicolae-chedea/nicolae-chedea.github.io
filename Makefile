@@ -8,6 +8,13 @@ OUTPUTDIR=$(BASEDIR)/output
 CONFFILE=$(BASEDIR)/pelicanconf.py
 PUBLISHCONF=$(BASEDIR)/publishconf.py
 
+# The CV PDF is the CV page printed by headless Chrome (see `make cv-pdf`).
+CHROME?=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+CVBUILDDIR?=$(BASEDIR)/.cv-build
+CVPDF=$(INPUTDIR)/pdf/Profile.pdf
+# The social card (og:image) is tools/social-card.html captured by headless Chrome.
+SOCIALCARD=$(INPUTDIR)/images/social-card.png
+
 GITHUB_PAGES_BRANCH=gh-pages
 GITHUB_PAGES_COMMIT_MESSAGE=Generate Pelican site
 
@@ -43,6 +50,8 @@ help:
 	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
 	@echo '   make devserver-global               regenerate and serve on 0.0.0.0    '
 	@echo '   make github                         upload the web site via gh-pages   '
+	@echo '   make cv-pdf                         print the CV page to content/pdf   '
+	@echo '   make social-card                    render the link-preview picture    '
 	@echo '                                                                          '
 	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
 	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
@@ -53,6 +62,7 @@ html:
 
 clean:
 	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
+	[ ! -d "$(CVBUILDDIR)" ] || rm -rf "$(CVBUILDDIR)"
 
 regenerate:
 	"$(PELICAN)" -r "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
@@ -76,5 +86,13 @@ github: publish
 	ghp-import -m "$(GITHUB_PAGES_COMMIT_MESSAGE)" -b $(GITHUB_PAGES_BRANCH) "$(OUTPUTDIR)" --no-jekyll
 	git push origin $(GITHUB_PAGES_BRANCH)
 
+# Build with relative URLs so Chrome can load the page from disk, then print it.
+cv-pdf:
+	"$(PELICAN)" "$(INPUTDIR)" -o "$(CVBUILDDIR)" -s "$(CONFFILE)" --relative-urls $(PELICANOPTS)
+	"$(CHROME)" --headless --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf="$(CVPDF)" "file://$(CVBUILDDIR)/cv/index.html"
 
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish github
+social-card:
+	"$(CHROME)" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$(SOCIALCARD)" "file://$(BASEDIR)/tools/social-card.html"
+
+
+.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish github cv-pdf social-card

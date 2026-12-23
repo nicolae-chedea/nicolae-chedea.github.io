@@ -1,0 +1,281 @@
+/*
+ * Additions on top of the Flex theme: self-hosted fonts, the CV page and its
+ * print layout. The CV PDF is the CV page printed (see `make cv-pdf`), so the
+ * print rules below are what the PDF looks like.
+ */
+
+/* ---------- Fonts ----------
+ * Source Sans Pro, served from this site instead of Google Fonts
+ * (USE_GOOGLE_FONTS = False in pelicanconf.py). Licence: content/fonts/OFL.txt.
+ * The latin-ext files carry the Romanian letters; browsers fetch only the
+ * files whose unicode-range a page actually uses.
+ */
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-light-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-light-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-regular-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-regular-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-bold-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/source-sans-pro-bold-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- CV page (screen and print) ---------- */
+
+.cv {
+  line-height: 1.45;
+}
+
+/* The sidebar already shows the name on screen; the PDF has no sidebar. */
+.cv-name {
+  display: none;
+}
+
+.cv-headline {
+  font-size: 1.15em;
+  margin: 0 0 .4em;
+}
+
+.cv-contact {
+  font-size: .92em;
+  margin: 0 0 1em;
+}
+
+.cv-actions {
+  margin: 0 0 1.5em;
+}
+
+main article .cv a.cv-download {
+  display: inline-block;
+  padding: .45em 1em;
+  border-radius: 4px;
+  background-color: #D9411E;
+  color: #fff;
+  font-weight: 700;
+}
+
+main article .cv a.cv-download:hover {
+  background-color: #FF5A09;
+}
+
+.cv h2 {
+  margin: 1.8em 0 .6em;
+  padding-bottom: .25em;
+  border-bottom: 1px solid rgba(128, 128, 128, .45);
+  font-size: 1.15em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cv h3 {
+  margin: 1.3em 0 0;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.cv p {
+  margin: .5em 0;
+}
+
+/*
+ * Rows with a date: text on the left, date on the right. Flexbox rather than
+ * a float, so the date stays next to its text in the PDF's text order (which
+ * is what CV-parsing software reads).
+ */
+.cv .cv-meta,
+.cv li:has(> .cv-dates) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1.5em;
+}
+
+.cv .cv-meta {
+  margin: .1em 0 .5em;
+  opacity: .85;
+}
+
+.cv .cv-dates {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv ul:has(> li > .cv-dates) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.cv ul {
+  margin: .4em 0 .7em;
+  padding-left: 1.2em;
+}
+
+.cv li {
+  margin: .2em 0;
+}
+
+.cv .cv-note {
+  font-size: .92em;
+  opacity: .85;
+}
+
+/* On phones the date goes on its own line under the text. */
+@media screen and (max-width: 500px) {
+  .cv .cv-meta,
+  .cv li:has(> .cv-dates) {
+    flex-direction: column;
+  }
+
+  .cv .cv-dates {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Print: the CV as an A4 document ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  aside,
+  main nav,
+  main footer,
+  .github-corner,
+  .cv-actions {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+  }
+
+  body {
+    font-size: 9.5pt;
+  }
+
+  main {
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  main article {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* The page title ("CV") is replaced by the name in the PDF. */
+  article.single:has(.cv) > header {
+    display: none;
+  }
+
+  .cv {
+    line-height: 1.38;
+  }
+
+  .cv .cv-name {
+    display: block;
+    margin: 0 0 2pt;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .cv-headline {
+    font-size: 11pt;
+  }
+
+  main article .cv a {
+    color: inherit !important;
+    text-decoration: none;
+  }
+
+  .cv h2 {
+    margin-top: 1.3em;
+    border-bottom-color: #999;
+    break-after: avoid;
+  }
+
+  .cv h3,
+  .cv .cv-meta {
+    break-after: avoid;
+  }
+
+  .cv .cv-meta,
+  .cv .cv-note {
+    opacity: 1;
+    color: #444 !important;
+  }
+
+  .cv li {
+    break-inside: avoid;
+  }
+}

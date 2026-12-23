@@ -1,7 +1,14 @@
+import os
 from datetime import datetime
 
 AUTHOR = 'Nicolae CHEDEA'
-SITENAME = 'Personal Website of Nicu CHEDEA'
+SITENAME = 'Nicu CHEDEA'
+SITETITLE = 'Nicu CHEDEA'
+SITESUBTITLE = 'Software QA Manager'
+SITEDESCRIPTION = (
+    'Nicu Chedea is a Software QA Manager in Timișoara: a problem solver in '
+    'software quality, test automation and CI infrastructure.'
+)
 SITEURL = ""
 SITELOGO = SITEURL + "/images/nicu.jpg"
 
@@ -20,14 +27,14 @@ AUTHOR_FEED_RSS = None
 
 # Links
 LINKS = (
-    ("CV", "/pdf/Profile.pdf"),
+    ("CV (PDF)", "/pdf/Profile.pdf"),
 )
 
 # Social widget
 SOCIAL = (
-    ("facebook", "https://www.facebook.com/nicolae.chedea"),
-    ("linkedin", "https://www.linkedin.com/in/nicolae-chedea-5a184830/"),
+    ("linkedin", "https://www.linkedin.com/in/nicu-chedea/"),
     ("github", "https://github.com/nicolae-chedea"),
+    ("envelope", "mailto:nicu@chedea.eu"),
 )
 
 DEFAULT_PAGINATION = False
@@ -37,19 +44,33 @@ DEFAULT_PAGINATION = False
 
 PAGE_ORDER_BY = 'reversed-basename'
 
-STATIC_PATHS = ['images', 'extra/CNAME', 'extra/favicon.ico', 'pdf']
+STATIC_PATHS = ['images', 'fonts', 'extra/CNAME', 'extra/favicon.ico', 'extra/custom.css', 'pdf']
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
-    'extra/favicon.ico': {'path': 'favicon.ico'}
+    'extra/favicon.ico': {'path': 'favicon.ico'},
+    'extra/custom.css': {'path': 'static/custom.css'},
     }
+CUSTOM_CSS = 'static/custom.css'
 
 THEME = "theme"
+# Templates in ./templates replace the theme's templates of the same name.
+# (Absolute, because Pelican reads this path relative to where it is run from.)
+THEME_TEMPLATES_OVERRIDES = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")]
+# Picture shown when a link to the site is shared (see templates/partial/og.html).
+SOCIAL_CARD = "images/social-card.png"
 
 GITHUB_CORNER_URL = "https://github.com/nicolae-chedea/nicolae-chedea.github.io"
 THEME_COLOR_AUTO_DETECT_BROWSER_PREFERENCE = True
 THEME_COLOR_ENABLE_USER_OVERRIDE = True
 
-USE_LESS = True
+# Serve the theme's prebuilt CSS instead of compiling LESS in the visitor's browser.
+USE_LESS = False
+# The fonts are served from this site (content/fonts, loaded by custom.css), not from Google.
+USE_GOOGLE_FONTS = False
+
+# There are no blog posts, so don't publish the empty article index, archives,
+# tags, categories and authors pages. Remove this line when the first post is written.
+DIRECT_TEMPLATES = []
 
 USE_FOLDER_AS_CATEGORY = False
 MAIN_MENU = False
