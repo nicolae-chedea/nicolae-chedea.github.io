@@ -29,7 +29,7 @@ AUTHOR_FEED_RSS = None
 LINKS = (
     ("CV (PDF)", "/pdf/Profile.pdf"),
     # The automated tests of this site and their latest results (repository: nicolae-chedea/testing).
-    ("Testing", "/testing/"),
+    ("Testing", "https://testing.chedea.eu/"),
 )
 
 # Social widget
